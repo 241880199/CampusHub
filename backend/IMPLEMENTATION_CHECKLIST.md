@@ -37,128 +37,129 @@
 
 ## 2. User 域还需要补齐的实现
 ### 2.1 个人中心与资料管理
-- [ ] `application/user/service/UserApplicationService`
-  - [ ] `UserProfileResponse getCurrentUserProfile()`
-  - [ ] `UserProfileResponse getUserProfile(Long userId)`
-  - [ ] `UpdateUserProfileResponse updateUserProfile(Long userId, UpdateUserProfileRequest request)`
-  - [ ] `UpdateUserAvatarResponse updateUserAvatar(Long userId, UpdateUserAvatarRequest request)`
-  - [ ] `void updateUserPassword(Long userId, UpdateUserPasswordRequest request)`
-  - [ ] `void deleteUserAccount(Long userId)`
-- [ ] `interfaces/user/UserController`
-  - [ ] `GET /api/users/me`
-  - [ ] `GET /api/users/{userId}`
-  - [ ] `PUT /api/users/{userId}/profile`
-  - [ ] `PUT /api/users/{userId}/avatar`
-  - [ ] `PUT /api/users/{userId}/password`
-  - [ ] `DELETE /api/users/{userId}`
-- [ ] 领域对象 `User` 补充资料更新、密码变更、注销、身份/状态控制的调用链校验。
+- [x] `application/user/service/UserApplicationService`
+  - [x] `UserProfileResponse getCurrentUserProfile()`
+  - [x] `UserProfileResponse getUserProfile(Long userId)`
+  - [x] `UpdateUserProfileResponse updateUserProfile(Long userId, UpdateUserProfileRequest request)`
+  - [x] `UpdateUserAvatarResponse updateUserAvatar(Long userId, UpdateUserAvatarRequest request)`
+  - [x] `void updateUserPassword(Long userId, UpdateUserPasswordRequest request)`
+  - [x] `void deleteUserAccount(Long userId)`
+- [x] `interfaces/user/UserController`
+  - [x] `GET /api/users/me`
+  - [x] `GET /api/users/{userId}`
+  - [x] `PUT /api/users/{userId}/profile`
+  - [x] `PUT /api/users/{userId}/avatar`
+  - [x] `PUT /api/users/{userId}/password`
+  - [x] `DELETE /api/users/{userId}`
+- [x] 领域对象 `User` 补充资料更新、密码变更、注销、身份/状态控制的调用链校验。
 
 ### 2.2 管理端用户能力
-- [ ] `application/user/service/UserAdminApplicationService`
-  - [ ] `AdminUserPageResponse listUsers(AdminUserListQuery query)`
-  - [ ] `UpdateUserStatusResponse updateUserStatus(Long userId, UpdateUserStatusRequest request, Long adminId)`
-- [ ] `interfaces/user/UserAdminController`
-  - [ ] `GET /api/admin/users`
-  - [ ] `PATCH /api/admin/users/{userId}/status`
-- [ ] 用户状态、封禁、注销相关错误码与 `docs/P4/代码开发指导文档/User模块指导文档.md` 对齐。
+- [x] `application/user/service/UserAdminApplicationService`
+  - [x] `AdminUserPageResponse listUsers(AdminUserListQuery query)`
+  - [x] `UpdateUserStatusResponse updateUserStatus(Long userId, UpdateUserStatusRequest request, Long adminId)`
+- [x] `interfaces/user/UserAdminController`
+  - [x] `GET /api/admin/users`
+  - [x] `PATCH /api/admin/users/{userId}/status`
+- [x] 用户状态、封禁、注销相关错误码与 `docs/P4/代码开发指导文档/User模块指导文档.md` 对齐。
 
 ### 2.3 User 域 DTO
-- [ ] `RegisterRequest` / `RegisterResponse`
-- [ ] `LoginRequest` / `LoginResponse`
-- [ ] `UserProfileResponse`
-- [ ] `UpdateUserProfileRequest` / `UpdateUserProfileResponse`
-- [ ] `UpdateUserAvatarRequest` / `UpdateUserAvatarResponse`
-- [ ] `UpdateUserPasswordRequest`
-- [ ] `AdminUserListQuery` / `AdminUserPageResponse` / `AdminUserListItemResponse`
-- [ ] `UpdateUserStatusRequest` / `UpdateUserStatusResponse`
+- [x] `RegisterRequest` / `RegisterResponse`
+- [x] `LoginRequest` / `LoginResponse`
+- [x] `UserProfileResponse`
+- [x] `UpdateUserProfileRequest` / `UpdateUserProfileResponse`
+- [x] `UpdateUserAvatarRequest` / `UpdateUserAvatarResponse`
+- [x] `UpdateUserPasswordRequest`
+- [x] `AdminUserListQuery` / `AdminUserPageResponse` / `AdminUserListItemResponse`
+- [x] `UpdateUserStatusRequest` / `UpdateUserStatusResponse`
 
 ## 3. Image 基座域
-- [ ] `domain/image/model/Image`
-  - [ ] 统一承载图片元数据与生命周期
-  - [ ] 覆盖 `imageId`、`url`、`name`、`size`、`mimeType`、`description`、`uploadedDate`
-- [ ] `domain/image/repository/ImageRepository`
-  - [ ] `Optional<Image> findById(Long imageId)`
-  - [ ] `void save(Image image)`
-  - [ ] `void deleteById(Long imageId)`
-- [ ] `application/image/service/ImageApplicationService`
-  - [ ] `ImageItemResponse upload(UploadImageRequest request, Long currentUserId)`
-  - [ ] `ImageItemResponse getById(Long imageId, Long currentUserId)`
-  - [ ] `void delete(Long imageId, Long currentUserId)`
-- [ ] `interfaces/image/ImageController`
-  - [ ] `POST /api/images`
-  - [ ] `GET /api/images/{imageId}`
-  - [ ] `DELETE /api/images/{imageId}`
-- [ ] `UploadImageRequest`
-- [ ] `ImageItemResponse`
-- [ ] 物理存储与元数据删除必须解耦：上层只处理 `imageId`，不直接接触文件系统细节。
+- [x] `domain/image/model/Image`
+  - [x] 统一承载图片元数据与生命周期
+  - [x] 覆盖 `imageId`、`url`、`name`、`size`、`mimeType`、`description`、`uploadedDate`
+- [x] `domain/image/repository/ImageRepository`
+  - [x] `Optional<Image> findById(Long imageId)`
+  - [x] `void save(Image image)`
+  - [x] `void deleteById(Long imageId)`
+- [x] `application/image/service/ImageApplicationService`
+  - [x] `ImageItemResponse upload(UploadImageRequest request, Long currentUserId)`
+  - [x] `ImageItemResponse getById(Long imageId, Long currentUserId)`
+  - [x] `void delete(Long imageId, Long currentUserId)`
+- [x] `interfaces/image/ImageController`
+  - [x] `POST /api/images`
+  - [x] `GET /api/images/{imageId}`
+  - [x] `DELETE /api/images/{imageId}`
+- [x] `UploadImageRequest`
+- [x] `ImageItemResponse`
+- [x] 物理存储与元数据删除必须解耦：上层只处理 `imageId`，不直接接触文件系统细节。
 
 ## 4. InformationContent 资讯域
-- [ ] 领域对象拆分并落库：
-  - [ ] `Content`（公共抽象）
-  - [ ] `InformationContent`
-  - [ ] `Favorite`
-  - [ ] `Comment`（与评论域复用同一实体语义）
-- [ ] 资讯特有枚举：`ContentStatus`、`CommentTargetType`、信息标签枚举/值对象
-- [ ] `domain/content/repository/ContentRepository`
-  - [ ] `Optional<InformationContent> findInformationById(Long contentId)`
-  - [ ] `List<InformationContent> findInformation(InformationListQuery query)`
-  - [ ] `long countInformation(InformationListQuery query)`
-  - [ ] `void saveInformation(InformationContent information)`
-- [ ] `domain/content/repository/FavoriteRepository`
-  - [ ] `Optional<Favorite> findByUserIdAndContentId(Long userId, Long contentId)`
-  - [ ] `List<Favorite> findByUserId(Long userId, FavoriteListQuery query)`
-  - [ ] `long countByUserId(Long userId, String contentType)`
-  - [ ] `void save(Favorite favorite)`
-  - [ ] `void deleteByUserIdAndContentId(Long userId, Long contentId)`
-- [ ] `application/content/service/ContentApplicationService`
-  - [ ] `CreateDemandResponse publishDemand(CreateDemandRequest request)`
-  - [ ] `CreateInformationResponse publishInformation(CreateInformationRequest request)`
-  - [ ] `DemandDetailResponse getDemandDetail(Long contentId)`
-  - [ ] `InformationDetailResponse getInformationDetail(Long contentId)`
-  - [ ] `List<DemandListItemResponse> listDemands(DemandListQuery query)`
-  - [ ] `List<InformationListItemResponse> listInformation(InformationListQuery query)`
-  - [ ] `FavoriteResponse addFavorite(Long userId, Long contentId, String contentType)`
-  - [ ] `void removeFavorite(Long userId, Long contentId)`
-  - [ ] `List<FavoriteListItemResponse> listFavorites(Long userId, FavoriteListQuery query)`
-- [ ] `interfaces/content/ContentController`
-  - [ ] 需求发布、信息发布、列表、详情、收藏/取消收藏相关接口
-- [ ] 资讯点赞表 `information_likes` 与资讯详情中的 `likeCount`、`commentCount` 字段联动。
-- [ ] 内容图片关联表 `content_images` 需要只引用稳定的 `imageId`。
+- [x] 领域对象拆分并落库：
+  - [x] `Content`（公共抽象）
+  - [x] `InformationContent`
+  - [x] `Favorite`
+  - [x] `Comment`（与评论域复用同一实体语义）
+- [x] 资讯特有枚举：`ContentStatus`、`CommentTargetType`、信息标签枚举/值对象
+- [x] `domain/content/repository/ContentRepository`
+  - [x] `Optional<InformationContent> findInformationById(Long contentId)`
+  - [x] `List<InformationContent> findInformation(InformationListQuery query)`
+  - [x] `long countInformation(InformationListQuery query)`
+  - [x] `void saveInformation(InformationContent information)`
+- [x] `domain/content/repository/FavoriteRepository`
+  - [x] `Optional<Favorite> findByUserIdAndContentId(Long userId, Long contentId)`
+  - [x] `List<Favorite> findByUserId(Long userId, FavoriteListQuery query)`
+  - [x] `long countByUserId(Long userId, String contentType)`
+  - [x] `void save(Favorite favorite)`
+  - [x] `void deleteByUserIdAndContentId(Long userId, Long contentId)`
+- [x] `application/content/service/ContentApplicationService`
+  - [x] `CreateDemandResponse publishDemand(CreateDemandRequest request)`
+  - [x] `CreateInformationResponse publishInformation(CreateInformationRequest request)`
+  - [x] `DemandDetailResponse getDemandDetail(Long contentId)`
+  - [x] `InformationDetailResponse getInformationDetail(Long contentId)`
+  - [x] `List<DemandListItemResponse> listDemands(DemandListQuery query)`
+  - [x] `List<InformationListItemResponse> listInformation(InformationListQuery query)`
+  - [x] `FavoriteResponse addFavorite(Long userId, Long contentId)`
+  - [x] `void removeFavorite(Long userId, Long contentId)`
+  - [x] `List<FavoriteListItemResponse> listFavorites(Long userId, FavoriteListQuery query)`
+- [x] `interfaces/content/ContentController`
+  - [x] 需求发布、信息发布、列表、详情、收藏/取消收藏相关接口
+- [x] 资讯点赞表 `information_likes` 与资讯详情中的 `likeCount`、`commentCount` 字段联动。
+- [x] 内容图片关联表 `content_images` 需要只引用稳定的 `imageId`。
 
 ## 5. Comment 多级互动域
-- [ ] 领域对象 `Comment`
-  - [ ] 支持 `CONTENT` / `DISPUTE` 两类目标
-  - [ ] 支持无限级父子评论关系
-  - [ ] 支持 `ACTIVE` / `DELETED` 状态
-- [ ] 枚举 `CommentStatus`
-- [ ] 枚举 `CommentTargetType`
-  - [ ] 预留 `DISPUTE` 契约，不与纠纷域耦合实现细节
-- [ ] `domain/comment/repository/CommentRepository`
-  - [ ] `Optional<Comment> findById(Long commentId)`
-  - [ ] `List<Comment> findTopLevelByTarget(Long targetId, String targetType, int page, int pageSize)`
-  - [ ] `List<Comment> findRepliesByParentId(Long parentCommentId)`
-  - [ ] `long countTopLevelByTarget(Long targetId, String targetType)`
-  - [ ] `void save(Comment comment)`
-  - [ ] `void deleteById(Long commentId)`
-  - [ ] `boolean existsById(Long commentId)`
-- [ ] `application/comment/service/CommentApplicationService`
-  - [ ] `CreateCommentResponse createComment(CreateCommentRequest request)`
-  - [ ] `List<CommentListItemResponse> listComments(Long targetId, String targetType, int page, int pageSize)`
-  - [ ] `void deleteComment(Long commentId)`
-  - [ ] `void likeComment(Long commentId)`
-- [ ] `interfaces/comment/CommentController`
-  - [ ] `POST /api/comments`
-  - [ ] `GET /api/comments`
-  - [ ] `POST /api/comments/{commentId}/like`
-  - [ ] `DELETE /api/comments/{commentId}`
-- [ ] 树状导航实现必须支持“顶层评论 + 多级回复”递归组装，且避免重复查询爆炸。
+- [x] 领域对象 `Comment`
+  - [x] 支持 `CONTENT` / `DISPUTE` 两类目标
+  - [x] 支持无限级父子评论关系
+  - [x] 支持 `ACTIVE` / `DELETED` 状态
+- [x] 枚举 `CommentStatus`
+- [x] 枚举 `CommentTargetType`
+  - [x] 预留 `DISPUTE` 契约，不与纠纷域耦合实现细节
+- [x] `domain/comment/repository/CommentRepository`
+  - [x] `Optional<Comment> findById(Long commentId)`
+  - [x] `List<Comment> findTopLevelByTarget(Long targetId, String targetType, int page, int pageSize)`
+  - [x] `List<Comment> findRepliesByParentId(Long parentCommentId)`
+  - [x] `long countTopLevelByTarget(Long targetId, String targetType)`
+  - [x] `void save(Comment comment)`
+  - [x] `void deleteById(Long commentId)`
+  - [x] `boolean existsById(Long commentId)`
+- [x] `application/comment/service/CommentApplicationService`
+  - [x] `CreateCommentResponse createComment(Long currentUserId, CreateCommentRequest request)`
+  - [x] `CommentPageResponse listComments(Long targetId, String targetType, int page, int pageSize)`
+  - [x] `void deleteComment(Long currentUserId, Long commentId)`
+  - [x] `CommentLikeResponse likeComment(Long currentUserId, Long commentId)`
+- [x] `interfaces/comment/CommentController`
+  - [x] `POST /api/comments`
+  - [x] `GET /api/comments`
+  - [x] `POST /api/comments/{commentId}/like`
+  - [x] `DELETE /api/comments/{commentId}/like`
+  - [x] `DELETE /api/comments/{commentId}`
+- [x] 树状导航实现必须支持“顶层评论 + 多级回复”递归组装，且避免重复查询爆炸。
 
 ## 6. 通用基础设施与横切能力
-- [ ] `common/exception/ErrorCode`
-  - [ ] 补齐各模块统一错误码
-- [ ] `common/exception/BusinessException`
-- [ ] `interfaces/common/exception/GlobalExceptionHandler`
-  - [ ] 统一映射业务异常、参数异常、未知异常
+- [x] `common/exception/ErrorCode`
+  - [x] 补齐各模块统一错误码
+- [x] `common/exception/BusinessException`
+- [x] `interfaces/common/exception/GlobalExceptionHandler`
+  - [x] 统一映射业务异常、参数异常、未知异常
 - [ ] 认证上下文封装
   - [ ] 从 JWT 解析当前用户 ID/学号/身份，供各 `application` 层复用
 - [ ] `PasswordService`、`TokenService`、`UserRepository`、`ImageRepository` 等端口必须保持领域语义，不直接暴露技术细节。
@@ -180,6 +181,7 @@ cd backend
 ## 9. 函数级执行顺序（精简版）
 
 > 只保留“函数名 + 依赖 + 功能”，agent 可按顺序逐个完成。
+> 你只能修改backend文件夹中的内容
 
 ### 9.1 User & Auth
 1. [ ] `AuthService.register(studentId, rawPassword, nickname, campus)`
@@ -228,44 +230,47 @@ cd backend
     - 功能：删除图片元数据并驱动物理清理。
 
 ### 9.3 InformationContent
-15. [ ] `ContentApplicationService.publishInformation(request)`
+15. [x] `ContentApplicationService.publishInformation(request)`
     - 依赖：`ContentRepository.saveInformation`、`ImageRepository.findById`
     - 功能：发布资讯并关联图片。
-16. [ ] `ContentApplicationService.getInformationDetail(contentId)`
+16. [x] `ContentApplicationService.getInformationDetail(contentId)`
     - 依赖：`ContentRepository.findInformationById`
     - 功能：返回资讯详情。
-17. [ ] `ContentApplicationService.listInformation(query)`
+17. [x] `ContentApplicationService.listInformation(query)`
     - 依赖：`ContentRepository.findInformation`、`countInformation`
     - 功能：返回资讯分页列表。
-18. [ ] `ContentApplicationService.addFavorite(userId, contentId, contentType)`
+18. [x] `ContentApplicationService.addFavorite(userId, contentId)`
     - 依赖：`FavoriteRepository.findByUserIdAndContentId`、`FavoriteRepository.save`
     - 功能：收藏内容并避免重复收藏。
-19. [ ] `ContentApplicationService.removeFavorite(userId, contentId)`
+19. [x] `ContentApplicationService.removeFavorite(userId, contentId)`
     - 依赖：`FavoriteRepository.deleteByUserIdAndContentId`
     - 功能：取消收藏。
-20. [ ] `ContentApplicationService.listFavorites(userId, query)`
+20. [x] `ContentApplicationService.listFavorites(userId, query)`
     - 依赖：`FavoriteRepository.findByUserId`、`countByUserId`
     - 功能：返回收藏列表。
 
 ### 9.4 Comment
-21. [ ] `CommentApplicationService.createComment(request)`
+21. [x] `CommentApplicationService.createComment(currentUserId, request)`
     - 依赖：`CommentRepository.save`、`CommentTargetType`
     - 功能：创建内容/纠纷评论或回复。
-22. [ ] `CommentApplicationService.listComments(targetId, targetType, page, pageSize)`
+22. [x] `CommentApplicationService.listComments(targetId, targetType, page, pageSize)`
     - 依赖：`CommentRepository.findTopLevelByTarget`、`findRepliesByParentId`
     - 功能：递归组装树状评论。
-23. [ ] `CommentApplicationService.likeComment(commentId)`
-    - 依赖：`CommentRepository.findById`、`CommentRepository.save`
-    - 功能：点赞评论。
-24. [ ] `CommentApplicationService.deleteComment(commentId)`
+23. [x] `CommentApplicationService.likeComment(currentUserId, commentId)`
+    - 依赖：`CommentRepository.findById`、`CommentRepository.save`、`CommentLikeRepository`
+    - 功能：点赞评论（去重）。
+24. [x] `CommentApplicationService.unlikeComment(currentUserId, commentId)`
+    - 依赖：`CommentLikeRepository`
+    - 功能：取消点赞并同步计数。
+25. [x] `CommentApplicationService.deleteComment(currentUserId, commentId)`
     - 依赖：`CommentRepository.findById`、`CommentRepository.save`
     - 功能：软删除评论。
 
 ### 9.5 Common 收尾
-25. [ ] `GlobalExceptionHandler.handleBusiness(ex)` / `handleIllegalArgument(ex)` / `handleException(ex)`
+26. [x] `GlobalExceptionHandler.handleBusiness(ex)` / `handleIllegalArgument(ex)` / `handleException(ex)`
    - 依赖：`BusinessException`、`ErrorCode`
    - 功能：统一异常映射为 `ApiResponse`。
-26. [ ] `ErrorCode` 新增/对齐各模块错误码
+27. [x] `ErrorCode` 新增/对齐各模块错误码
    - 依赖：各服务抛出的业务场景
    - 功能：保持前后端错误码一致。
 
@@ -273,4 +278,3 @@ cd backend
 - [ ] 按上述顺序逐个函数落地；同一函数对应的 DTO / Controller / Repository 先补接口再补实现。
 - [ ] 每完成一组函数就跑 `clean compile`，通过后再进入下一组。
 - [ ] `Comment` 与 `Image` 相关函数优先补测试骨架，避免后续联动返工。
-

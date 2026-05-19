@@ -63,6 +63,14 @@ public enum ErrorCode {
     COMMENT_CONTENT_BLANK(40270, "评论内容不能为空"),
     COMMENT_CONTENT_TOO_LONG(40271, "评论内容长度不能超过500字符"),
 
+    // 图片相关错误码
+    IMAGE_NOT_FOUND(40500, "图片不存在"),
+    IMAGE_ACCESS_DENIED(40501, "无权进行该操作"),
+    IMAGE_INVALID_TYPE(40502, "图片类型不合法"),
+    IMAGE_TOO_LARGE(40503, "图片大小超出限制"),
+    IMAGE_BASE64_INVALID(40504, "图片Base64内容非法"),
+    IMAGE_STORAGE_ERROR(40505, "图片存储失败"),
+
     // 订单相关错误码
     // 订单状态
     ORDER_NOT_FOUND(40300, "订单不存在"),

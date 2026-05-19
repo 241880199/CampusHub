@@ -10,6 +10,8 @@ import com.campushub.campusbackend.application.user.service.UserApplicationServi
 import com.campushub.campusbackend.common.exception.BusinessException;
 import com.campushub.campusbackend.common.exception.ErrorCode;
 import com.campushub.campusbackend.domain.user.enums.Campus;
+import com.campushub.campusbackend.domain.image.model.Image;
+import com.campushub.campusbackend.domain.image.repository.ImageRepository;
 import com.campushub.campusbackend.domain.user.model.User;
 import com.campushub.campusbackend.domain.user.repository.UserRepository;
 import com.campushub.campusbackend.domain.user.service.PasswordService;
@@ -22,10 +24,12 @@ import org.springframework.stereotype.Service;
 @Service
 public class UserApplicationServiceImpl implements UserApplicationService {
     private final UserRepository userRepository;
+    private final ImageRepository imageRepository;
     private final PasswordService passwordService;
 
-    public UserApplicationServiceImpl(UserRepository userRepository, PasswordService passwordService) {
+    public UserApplicationServiceImpl(UserRepository userRepository, ImageRepository imageRepository, PasswordService passwordService) {
         this.userRepository = Objects.requireNonNull(userRepository, "userRepository cannot be null");
+        this.imageRepository = Objects.requireNonNull(imageRepository, "imageRepository cannot be null");
         this.passwordService = Objects.requireNonNull(passwordService, "passwordService cannot be null");
     }
 
@@ -58,12 +62,15 @@ public class UserApplicationServiceImpl implements UserApplicationService {
         User user = requireUser(userId);
         validateRequest(request);
 
-        String avatarUrl = trimToNull(request.getAvatarUrl());
-        if (avatarUrl == null) {
-            throw new BusinessException(ErrorCode.VALIDATION_ERROR, "avatarUrl cannot be blank");
+        Long imageId = request.getImageId();
+        if (imageId == null) {
+            throw new BusinessException(ErrorCode.VALIDATION_ERROR, "imageId cannot be null");
         }
 
-        user.setAvatarUrl(avatarUrl);
+        Image image = imageRepository.findById(imageId)
+            .orElseThrow(() -> new BusinessException(ErrorCode.IMAGE_NOT_FOUND));
+
+        user.setAvatarUrl(image.getUrl());
         User savedUser = userRepository.save(user);
         return toAvatarResponse(savedUser);
     }
@@ -108,7 +115,7 @@ public class UserApplicationServiceImpl implements UserApplicationService {
     }
 
     private void ensureSelfAccess(Long currentUserId, Long targetUserId) {
-        if (currentUserId == null || targetUserId == null || !currentUserId.equals(targetUserId)) {
+        if (currentUserId == null || targetUserId == null || !Objects.equals(currentUserId, targetUserId)) {
             throw new BusinessException(ErrorCode.USER_ACCESS_DENIED);
         }
     }

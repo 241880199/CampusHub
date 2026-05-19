@@ -4,14 +4,14 @@ package com.campushub.campusbackend.application.user.dto.request;
  * 用户头像更新请求。
  */
 public class UpdateUserAvatarRequest {
-    private String avatarUrl;
+    private Long imageId;
 
-    public String getAvatarUrl() {
-        return avatarUrl;
+    public Long getImageId() {
+        return imageId;
     }
 
-    public void setAvatarUrl(String avatarUrl) {
-        this.avatarUrl = avatarUrl;
+    public void setImageId(Long imageId) {
+        this.imageId = imageId;
     }
 }
 

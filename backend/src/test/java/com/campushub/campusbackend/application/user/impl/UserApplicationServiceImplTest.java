@@ -1,9 +1,12 @@
 package com.campushub.campusbackend.application.user.impl;
 
+import com.campushub.campusbackend.application.user.dto.request.UpdateUserAvatarRequest;
 import com.campushub.campusbackend.application.user.dto.request.UpdateUserPasswordRequest;
 import com.campushub.campusbackend.application.user.dto.request.UpdateUserProfileRequest;
 import com.campushub.campusbackend.application.user.dto.response.UpdateUserProfileResponse;
 import com.campushub.campusbackend.common.exception.BusinessException;
+import com.campushub.campusbackend.domain.image.model.Image;
+import com.campushub.campusbackend.domain.image.repository.ImageRepository;
 import com.campushub.campusbackend.domain.user.enums.Campus;
 import com.campushub.campusbackend.domain.user.enums.Identity;
 import com.campushub.campusbackend.domain.user.enums.UserStatus;
@@ -21,13 +24,15 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class UserApplicationServiceImplTest {
     private final InMemoryUserRepository userRepository = new InMemoryUserRepository();
+    private final InMemoryImageRepository imageRepository = new InMemoryImageRepository();
     private final TestPasswordService passwordService = new TestPasswordService();
     private UserApplicationServiceImpl service;
 
     @BeforeEach
     void setUp() {
-        service = new UserApplicationServiceImpl(userRepository, passwordService);
+        service = new UserApplicationServiceImpl(userRepository, imageRepository, passwordService);
         userRepository.clear();
+        imageRepository.clear();
         passwordService.clear();
     }
 
@@ -75,6 +80,23 @@ class UserApplicationServiceImplTest {
         request.setConfirmNewPassword("new-password");
 
         assertThrows(BusinessException.class, () -> service.updateUserPassword(1L, 1L, request));
+    }
+
+    @Test
+    void updateUserAvatarShouldBindAvatarUrlFromImage() {
+        User user = createUser(1L, "encoded:old-password", "oldName", Campus.GULOU, "20240001");
+        userRepository.save(user);
+
+        Image image = Image.uploadImage(1L, "/uploads/images/avatar.png", "avatar.png", 128L, "image/png", null);
+        image.setImageId(88L);
+        imageRepository.save(image);
+
+        UpdateUserAvatarRequest request = new UpdateUserAvatarRequest();
+        request.setImageId(88L);
+
+        service.updateUserAvatar(1L, 1L, request);
+
+        assertEquals("/uploads/images/avatar.png", userRepository.findById(1L).orElseThrow().getAvatarUrl());
     }
 
     @Test
@@ -130,6 +152,29 @@ class UserApplicationServiceImplTest {
 
         void clear() {
             users.clear();
+        }
+    }
+
+    private static final class InMemoryImageRepository implements ImageRepository {
+        private final Map<Long, Image> images = new HashMap<>();
+
+        @Override
+        public Optional<Image> findById(Long imageId) {
+            return Optional.ofNullable(images.get(imageId));
+        }
+
+        @Override
+        public void save(Image image) {
+            images.put(image.getImageId(), image);
+        }
+
+        @Override
+        public void deleteById(Long imageId) {
+            images.remove(imageId);
+        }
+
+        void clear() {
+            images.clear();
         }
     }
 
