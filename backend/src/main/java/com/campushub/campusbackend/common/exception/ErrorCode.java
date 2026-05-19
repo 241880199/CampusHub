@@ -1,9 +1,5 @@
 package com.campushub.campusbackend.common.exception;
 
-import org.springframework.core.Ordered;
-import org.springframework.scheduling.concurrent.DefaultManagedTaskExecutor;
-import org.springframework.web.servlet.view.RedirectView;
-
 /**
  * 业务错误码枚举。
  */
@@ -19,6 +15,7 @@ public enum ErrorCode {
     USER_NOT_FOUND(40110, "未找到该用户"),
     USER_LOCKED(40111, "用户已被锁定"),
     USER_BANNED(40112, "该账户已被封禁"),
+    USER_ACCESS_DENIED(40113, "无权进行该操作"),
 
     // 登录
     AUTH_LOGIN_FAILED(40150, "请输入正确的学号或密码"),
@@ -34,6 +31,7 @@ public enum ErrorCode {
     // 修改密码
     AUTH_OLD_PASSWORD_INCORRECT(40157, "旧密码错误"),
     AUTH_NEW_PASSWORD_MISMATCH(40158, "新输入的两次密码不匹配"),
+    AUTH_PASSWORD_INPUT_BLANK(40162, "输入不能为空"),
 
     // 账户注销
     USER_HAS_UNFINISHED_ORDERS(40159, "用户存在未完成的订单"),

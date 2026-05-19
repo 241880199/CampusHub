@@ -24,6 +24,22 @@ public interface TokenService {
     boolean validateToken(String token);
 
     /**
+     * 解析令牌中的用户ID。
+     *
+     * @param token 令牌
+     * @return 用户ID
+     */
+    Long resolveUserId(String token);
+
+    /**
+     * 解析令牌中的学号。
+     *
+     * @param token 令牌
+     * @return 学号
+     */
+    String resolveStudentId(String token);
+
+    /**
      * 使令牌失效。
      *
      * @param token 令牌

@@ -1,11 +1,13 @@
 package com.campushub.campusbackend.domain.user.repository;
 
 import com.campushub.campusbackend.domain.user.model.User;
+import java.util.List;
 import java.util.Optional;
 
 /**
  * 用户仓储接口。
  */
+@SuppressWarnings("unused")
 public interface UserRepository {
 
 	/**
@@ -22,7 +24,16 @@ public interface UserRepository {
 	 * @param userId 用户ID
 	 * @return 用户（存在时）
 	 */
+	@SuppressWarnings("unused")
 	Optional<User> findById(Long userId);
+
+	/**
+	 * 查询全部用户。
+	 *
+	 * @return 用户列表
+	 */
+	@SuppressWarnings("unused")
+	List<User> findAll();
 
 	/**
 	 * 判断学号是否已存在。

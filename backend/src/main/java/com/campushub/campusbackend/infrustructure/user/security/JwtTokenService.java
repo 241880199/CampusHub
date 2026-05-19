@@ -63,7 +63,7 @@ public class JwtTokenService implements TokenService {
 
     @Override
     public boolean validateToken(String token) {
-        String safeToken = requireNonBlank(token, "token");
+        String safeToken = requireNonBlank(token);
         if (revokedTokens.contains(safeToken)) {
             return false;
         }
@@ -78,13 +78,37 @@ public class JwtTokenService implements TokenService {
     }
 
     @Override
-    public void invalidateToken(String token) {
-        revokedTokens.add(requireNonBlank(token, "token"));
+    public Long resolveUserId(String token) {
+        Claims claims = parseClaims(requireNonBlank(token));
+        Object userId = claims.get("userId");
+        if (userId instanceof Number number) {
+            return number.longValue();
+        }
+        if (userId instanceof String value && !value.isBlank()) {
+            return Long.valueOf(value);
+        }
+        return null;
     }
 
-    private String requireNonBlank(String value, String fieldName) {
+    @Override
+    public String resolveStudentId(String token) {
+        Claims claims = parseClaims(requireNonBlank(token));
+        return claims.getSubject();
+    }
+
+    @Override
+    public void invalidateToken(String token) {
+        revokedTokens.add(requireNonBlank(token));
+    }
+
+    private Claims parseClaims(String token) {
+        return Jwts.parser().verifyWith((javax.crypto.SecretKey) signingKey).build()
+            .parseSignedClaims(token).getPayload();
+    }
+
+    private String requireNonBlank(String value) {
         if (value == null || value.isBlank()) {
-            throw new IllegalArgumentException(fieldName + " cannot be blank");
+            throw new IllegalArgumentException("token cannot be blank");
         }
         return value.trim();
     }

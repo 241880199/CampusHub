@@ -4,6 +4,7 @@ import com.campushub.campusbackend.domain.user.model.User;
 import com.campushub.campusbackend.domain.user.repository.UserRepository;
 import com.campushub.campusbackend.infrustructure.user.jpa.SpringDataUserJpaRepository;
 import com.campushub.campusbackend.infrustructure.user.jpa.UserJpaEntity;
+import java.util.List;
 import java.util.Optional;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Repository;
@@ -28,6 +29,11 @@ public class MysqlUserRepository implements UserRepository {
     @Override
     public Optional<User> findById(Long userId) {
         return jpaRepository.findById(userId).map(this::toDomain);
+    }
+
+    @Override
+    public List<User> findAll() {
+        return jpaRepository.findAll().stream().map(this::toDomain).toList();
     }
 
     @Override
